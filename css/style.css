@@ -300,7 +300,23 @@ body.menu-open .nav { color: var(--c-on-dark); background: transparent; box-shad
 .stat { display: flex; flex-direction: column-reverse; gap: .5rem; }
 .stat dt { color: var(--c-muted); font-size: .95rem; }
 .stat dd { font-family: var(--f-display); font-size: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); line-height: 1; font-weight: 300; font-variant-numeric: tabular-nums; }
-.stat dd small { font-size: .35em; color: var(--c-muted); margin-inline-start: .2em; }
+.stat dd small { font-size: .35em; color: var(--c-muted); margin-left: .15em; }
+
+/* mobile: one compact row of three, centered, with hairline dividers */
+@media (max-width: 699px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin-top: var(--s-6); padding-top: var(--s-4);
+  }
+  .stat {
+    align-items: center; text-align: center; gap: .4rem;
+    justify-content: flex-end; /* column-reverse: packs number to the top so all three align */
+    padding-inline: .5rem;
+  }
+  .stat + .stat { border-inline-start: 1px solid var(--c-line); }
+  .stat dd { font-size: clamp(2.25rem, 11vw, 3rem); }
+  .stat dt { font-size: .8rem; line-height: 1.35; max-width: 12ch; }
+}
 
 /* ---------- collections / bento ---------- */
 .collections { padding-block: var(--section-y); background: var(--c-sand); }

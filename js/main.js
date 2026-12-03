@@ -143,6 +143,71 @@
     el.classList.add(open ? "is-open" : "is-closed");
   })();
 
+  /* ---------- collections lightbox ---------- */
+  (function lightbox() {
+    const dlg = document.querySelector("[data-lightbox-dialog]");
+    const items = [...document.querySelectorAll("a[data-lightbox]")];
+    if (!dlg || !items.length || typeof dlg.showModal !== "function") return; // no <dialog>: links open the image
+    const img = dlg.querySelector("[data-lb-img]");
+    const tTitle = dlg.querySelector("[data-lb-title]");
+    const tText = dlg.querySelector("[data-lb-text]");
+    const tIdx = dlg.querySelector("[data-lb-index]");
+    let i = 0, opener = null;
+
+    function show(n, dir = 0) {
+      i = (n + items.length) % items.length;
+      const a = items[i];
+      const thumb = a.querySelector("img");
+      img.src = thumb.currentSrc || thumb.src; // instant low-res, then swap to large
+      img.alt = thumb.alt;
+      const big = new Image();
+      big.onload = () => { if (items[i] === a) img.src = big.src; };
+      big.src = a.href;
+      tTitle.textContent = a.querySelector("h3")?.textContent || "";
+      tText.textContent = a.querySelector(".tile__body p")?.textContent || "";
+      tIdx.textContent = `${String(i + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+      if (window.Motion && !reduced) {
+        window.Motion.animate(img, { opacity: [0, 1], transform: [`translateX(${dir * -40}px) scale(.98)`, "translateX(0) scale(1)"] }, { duration: 0.5, ease });
+      }
+    }
+    function open(n) {
+      opener = document.activeElement;
+      show(n);
+      dlg.showModal();
+      document.body.classList.add("lb-open");
+      lenis && lenis.stop();
+      if (window.Motion && !reduced) window.Motion.animate(dlg, { opacity: [0, 1] }, { duration: 0.35 });
+    }
+    function close() {
+      dlg.close();
+    }
+    dlg.addEventListener("close", () => {
+      document.body.classList.remove("lb-open");
+      lenis && lenis.start();
+      opener && opener.focus({ preventScroll: true });
+    });
+
+    items.forEach((a, n) => a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); open(n); }));
+    dlg.querySelector("[data-lb-close]").addEventListener("click", close);
+    dlg.querySelector("[data-lb-next]").addEventListener("click", () => show(i + 1, 1));
+    dlg.querySelector("[data-lb-prev]").addEventListener("click", () => show(i - 1, -1));
+    // click on the dark background (not the image/buttons) closes
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.classList.contains("lightbox__figure")) close(); });
+    // RTL: ArrowLeft = next, ArrowRight = previous
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(i + 1, 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(i - 1, -1); }
+    });
+    // swipe on touch
+    let sx = null;
+    dlg.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+    dlg.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) dx > 0 ? show(i + 1, 1) : show(i - 1, -1);
+    });
+  })();
+
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 

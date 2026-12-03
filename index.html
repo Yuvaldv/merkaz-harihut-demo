@@ -30,7 +30,7 @@
     }, 4000);
   </script>
   <link rel="stylesheet" href="vendor/lenis.css" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
 
   <script type="application/ld+json">
   {
@@ -155,7 +155,7 @@
       <p class="eyebrow">מי אנחנו</p>
       <h2 class="statement__text" id="statement-title" data-words>
         כבר 36 שנה אנחנו באותה כתובת, עושים את אותו הדבר: מקשיבים לכם, מודדים את הבית,
-        ובונים ספה או מיטה שמתאימה בדיוק לחיים שלכם. בלי פשרות של מדף, ועם שירות אמין, מקצועי ואישי.
+        ובונים ספה או מיטה שמתאימה בדיוק לחיים שלכם. בלי פשרות, ועם שירות אמין, מקצועי ואישי.
       </h2>
 
       <dl class="stats">
@@ -184,7 +184,7 @@
         </header>
 
         <div class="bento">
-          <a class="tile tile--xl" href="#visit" data-reveal>
+          <a class="tile tile--xl" href="https://images.unsplash.com/photo-1759722665610-e13e59aa117b?auto=format&fit=crop&w=2200&q=80" data-lightbox aria-label="הגדלת תמונה: ספות פינתיות" data-reveal>
             <figure>
               <img loading="lazy" src="https://images.unsplash.com/photo-1759722665610-e13e59aa117b?auto=format&fit=crop&w=1400&q=72" alt="ספה פינתית אפורה עם כריות נוי" />
             </figure>
@@ -194,7 +194,7 @@
               <p>במידה המדויקת של הסלון, עם הרחבה צמודה או נפרדת.</p>
             </div>
           </a>
-          <a class="tile tile--tall" href="#visit" data-reveal>
+          <a class="tile tile--tall" href="https://images.unsplash.com/photo-1716078585943-cb45d6c21abb?auto=format&fit=crop&w=2200&q=80" data-lightbox aria-label="הגדלת תמונה: מיטות בהזמנה אישית" data-reveal>
             <figure>
               <img loading="lazy" src="https://images.unsplash.com/photo-1716078585943-cb45d6c21abb?auto=format&fit=crop&w=900&q=72" alt="מיטה זוגית עם ראש מיטה מרופד ומצעים רכים" />
             </figure>
@@ -204,7 +204,7 @@
               <p>ראש מיטה, גובה, מידה ובד, לפי דרישתכם.</p>
             </div>
           </a>
-          <a class="tile" href="#visit" data-reveal>
+          <a class="tile" href="https://images.unsplash.com/photo-1630522790545-67ad2cb700fe?auto=format&fit=crop&w=2200&q=80" data-lightbox aria-label="הגדלת תמונה: ספות רביצה" data-reveal>
             <figure>
               <img loading="lazy" src="https://images.unsplash.com/photo-1630522790545-67ad2cb700fe?auto=format&fit=crop&w=900&q=72" alt="ספת קטיפה ירוקה עם כריות נוי" />
             </figure>
@@ -214,7 +214,7 @@
               <p>עמוקות, רכות, ובנויות להחזיק שנים.</p>
             </div>
           </a>
-          <a class="tile" href="#visit" data-reveal>
+          <a class="tile" href="https://images.unsplash.com/photo-1774428589966-b8399bbed8ff?auto=format&fit=crop&w=2200&q=80" data-lightbox aria-label="הגדלת תמונה: חדרי שינה" data-reveal>
             <figure>
               <img loading="lazy" src="https://images.unsplash.com/photo-1774428589966-b8399bbed8ff?auto=format&fit=crop&w=900&q=72" alt="חדר שינה מינימליסטי בגוונים בהירים" />
             </figure>
@@ -224,7 +224,7 @@
               <p>מיטה, שידות וקונסולה, בשפה עיצובית אחת.</p>
             </div>
           </a>
-          <a class="tile tile--wide" href="#visit" data-reveal>
+          <a class="tile tile--wide" href="https://images.unsplash.com/photo-1762320893556-71850b0e0f57?auto=format&fit=crop&w=2200&q=80" data-lightbox aria-label="הגדלת תמונה: שזלונגים וכורסאות" data-reveal>
             <figure>
               <img loading="lazy" src="https://images.unsplash.com/photo-1762320893556-71850b0e0f57?auto=format&fit=crop&w=1400&q=72" alt="ספת צ'סטרפילד מעור חום" />
             </figure>
@@ -438,6 +438,27 @@
     </div>
   </footer>
 
+  <!-- Collections lightbox -->
+  <dialog class="lightbox" data-lightbox-dialog aria-label="תצוגת תמונה מוגדלת">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" data-lb-img alt="" />
+      <figcaption class="lightbox__caption">
+        <span class="lightbox__index" data-lb-index></span>
+        <strong data-lb-title></strong>
+        <span data-lb-text></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close" data-lb-close aria-label="סגירה">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__prev" data-lb-prev aria-label="התמונה הקודמת">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__next" data-lb-next aria-label="התמונה הבאה">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+  </dialog>
+
   <!-- Mobile sticky action bar -->
   <div class="action-bar" data-action-bar>
     <a href="tel:+97236813915" class="action-bar__btn action-bar__btn--primary">
@@ -453,7 +474,7 @@
   <script src="vendor/lenis.min.js" defer></script>
   <script src="vendor/motion.js" defer></script>
   <script src="js/config.js?v=1" defer></script>
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
   <script src="js/reviews.js?v=2" defer></script>
 </body>
 </html>

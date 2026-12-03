@@ -294,7 +294,7 @@ body.menu-open .nav { color: var(--c-on-dark); background: transparent; box-shad
 
 .stats {
   display: grid; gap: var(--s-4); margin-top: var(--s-7);
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--c-line); padding-top: var(--s-5);
 }
 .stat { display: flex; flex-direction: column-reverse; gap: .5rem; }
@@ -302,8 +302,8 @@ body.menu-open .nav { color: var(--c-on-dark); background: transparent; box-shad
 .stat dd { font-family: var(--f-display); font-size: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); line-height: 1; font-weight: 300; font-variant-numeric: tabular-nums; }
 .stat dd small { font-size: .35em; color: var(--c-muted); margin-left: .15em; }
 
-/* mobile: one compact row of three, centered, with hairline dividers */
-@media (max-width: 699px) {
+/* mobile + tablet: one compact row of three, centered, with hairline dividers */
+@media (max-width: 899px) {
   .stats {
     grid-template-columns: repeat(3, 1fr); gap: 0;
     margin-top: var(--s-6); padding-top: var(--s-4);
